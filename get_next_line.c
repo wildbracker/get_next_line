@@ -6,7 +6,7 @@
 /*   By: amalaini <amalaini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:14:40 by amalaini          #+#    #+#             */
-/*   Updated: 2026/12/05 12:11:31 by amalaini         ###   ########.fr       */
+/*   Updated: 2026/12/05 12:19:32 by amalaini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ int	rread(char **s, int fd, size_t *len)
 	int		rd;
 
 	rd = 1;
+	new = NULL;
 	while (rd && !(ft_strchr(new, '\n')))
 	{
 		*s = ft_strjoin(*s, new, *len);
