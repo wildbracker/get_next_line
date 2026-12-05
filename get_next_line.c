@@ -6,7 +6,7 @@
 /*   By: amalaini <amalaini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:14:40 by amalaini          #+#    #+#             */
-/*   Updated: 2026/12/05 11:44:37 by amalaini         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:59:05 by amalaini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int	rread(char **s, int fd, size_t *len)
 	}
 	*s = ft_strjoin(*s, new, *len);
 	free(new);
-	return (rd ? *len : rd);
+	return (rd ? (int)*len : rd);
 }
 void	upstr(char **s)
 {
@@ -47,9 +47,9 @@ char	*get_next_line(int fd)
 	len = 0;
 	while (stored && stored[len++])
 		;
-	if (!rread(&stored, fd, &len))
-		return NULL;
+	if (rread(&stored, fd, &len) <= 0)
+		return (NULL);
 	line = retline(stored);
 	upstr(&stored);
-	return(line);
+	return (line);
 }
