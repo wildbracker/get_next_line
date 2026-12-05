@@ -6,7 +6,7 @@
 /*   By: amalaini <amalaini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:15:09 by amalaini          #+#    #+#             */
-/*   Updated: 2026/12/05 12:15:15 by amalaini         ###   ########.fr       */
+/*   Updated: 2026/12/05 16:00:48 by amalaini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ char	*ft_strchr(const char *s, int c)
 
 	c0 = (char)c;
 	i = 0;
-	while (1)
+	while (s)
 	{
 		if (s[i] == c0)
 			return ((char *)s + i);
