@@ -6,7 +6,7 @@
 /*   By: amalaini <amalaini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:15:09 by amalaini          #+#    #+#             */
-/*   Updated: 2026/12/05 20:36:31 by amalaini         ###   ########.fr       */
+/*   Updated: 2026/12/05 21:43:12 by amalaini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,20 +18,17 @@ void	*ft_calloc(size_t nmemb, size_t size)
 	void	*p;
 
 	c = nmemb * size;
-	if (nmemb && size)
-	{
-		if (c / nmemb != size)
-			return (NULL);
-	}
-	else
+	if (!nmemb || !size)
 		return (malloc(1));
+	else if (c / nmemb != size)
+		return (NULL);
 	p = malloc(c);
-	while(p && c--)
+	while (p && c--)
 		((char *)p)[c] = 0;
 	return (p);
 }
 
-char	*ft_strchr(const char *s, int c)
+char	*ft_strchr(char *s, int c)
 {
 	int		i;
 	char	c0;
@@ -57,12 +54,10 @@ char	*ft_substr(char *s, unsigned int start, size_t len)
 	size_t	i;
 
 	if (!s)
-		return (free(s), "");
+		return ("");
 	slen = 0;
 	while (s[slen++])
 		;
-	if (start > slen)
-		return (free(s), "");
 	if (len > slen - start)
 		min = slen - start;
 	else
@@ -70,7 +65,7 @@ char	*ft_substr(char *s, unsigned int start, size_t len)
 	str = ft_calloc(sizeof(char), min + 1);
 	i = 0;
 	while (str && i < min)
-		str[i] = s[i];
+		str[i] = s[start + i];
 	return (free(s), str);
 }
 char	*ft_strjoin(char *s1, char *s2, size_t len)

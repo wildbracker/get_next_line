@@ -6,13 +6,13 @@
 /*   By: amalaini <amalaini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:14:40 by amalaini          #+#    #+#             */
-/*   Updated: 2026/12/05 20:47:25 by amalaini         ###   ########.fr       */
+/*   Updated: 2026/12/05 21:35:46 by amalaini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-int	rread(char **s, int fd, size_t *len)
+int	rread(char **s, int fd, size_t len)
 {
 	char	*new;
 	int		rd;
@@ -21,24 +21,16 @@ int	rread(char **s, int fd, size_t *len)
 	new = ft_calloc(sizeof(char), BUFFER_SIZE + 1);
 	while (rd > 0 && !(ft_strchr(new, '\n')))
 	{
-		*s = ft_strjoin(*s, new, *len);
+		*s = ft_strjoin(*s, new, len);
 		new = ft_calloc(sizeof(char), BUFFER_SIZE + 1);
 		rd = read(fd, new, BUFFER_SIZE);
-		while (*s && *s[(*len)++])
+		while (*s && *s[len++])
 			;
 	}
-	*s = ft_strjoin(*s, new, *len);
-	free(new);
-	return (rd ? (int)*len : rd);
+	*s = ft_strjoin(*s, new, len);
+	return (rd ? (int)len : rd);
 }
-void	upstr(char **s)
-{
-	*s = ft_substr(*s, ft_strchr(*s, '\n') + 1 - *s, BUFFER_SIZE);
-}
-char	*retline(char *s)
-{
-	return (ft_substr(s, 0, ft_strchr(s, '\n') - s));
-}
+
 char	*get_next_line(int fd)
 {
 	static char	*stored;
@@ -46,11 +38,13 @@ char	*get_next_line(int fd)
 	char		*line;
 
 	len = 0;
+	if(fd < 0)
+		return (NULL);
 	while (stored && stored[len++])
 		;
-	if (rread(&stored, fd, &len) <= 0)
+	if (rread(&stored, fd, len) < 0)
 		return (NULL);
-	line = retline(stored);
-	upstr(&stored);
+	line = ft_substr(stored, 0, ft_strchr(stored, '\n') - stored);
+	stored = ft_substr(stored, ft_strchr(stored, '\n') + 1 - stored, BUFFER_SIZE);
 	return (line);
 }
