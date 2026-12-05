@@ -6,7 +6,7 @@
 /*   By: amalaini <amalaini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:14:40 by amalaini          #+#    #+#             */
-/*   Updated: 2026/12/05 11:59:05 by amalaini         ###   ########.fr       */
+/*   Updated: 2026/12/05 12:05:18 by amalaini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	rread(char **s, int fd, size_t *len)
 		*s = ft_strjoin(*s, new, *len);
 		new = ft_calloc(sizeof(char), BUFFER_SIZE);
 		rd = read(fd, new, BUFFER_SIZE);
-		while (s[*len++])
+		while (*s[*len++])
 			;
 	}
 	*s = ft_strjoin(*s, new, *len);
