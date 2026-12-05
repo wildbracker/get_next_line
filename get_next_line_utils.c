@@ -6,7 +6,7 @@
 /*   By: amalaini <amalaini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:15:09 by amalaini          #+#    #+#             */
-/*   Updated: 2026/12/05 21:43:12 by amalaini         ###   ########.fr       */
+/*   Updated: 2026/12/05 22:19:39 by amalaini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,10 +54,11 @@ char	*ft_substr(char *s, unsigned int start, size_t len)
 	size_t	i;
 
 	if (!s)
-		return ("");
+		return ((char *)ft_calloc(1, 1));
 	slen = 0;
 	while (s[slen++])
 		;
+	slen--;
 	if (len > slen - start)
 		min = slen - start;
 	else
@@ -65,8 +66,11 @@ char	*ft_substr(char *s, unsigned int start, size_t len)
 	str = ft_calloc(sizeof(char), min + 1);
 	i = 0;
 	while (str && i < min)
+	{
 		str[i] = s[start + i];
-	return (free(s), str);
+		i++;
+	}
+	return (str);
 }
 char	*ft_strjoin(char *s1, char *s2, size_t len)
 {

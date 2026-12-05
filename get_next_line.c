@@ -6,7 +6,7 @@
 /*   By: amalaini <amalaini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:14:40 by amalaini          #+#    #+#             */
-/*   Updated: 2026/12/05 21:35:46 by amalaini         ###   ########.fr       */
+/*   Updated: 2026/12/05 22:15:42 by amalaini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,14 +23,21 @@ int	rread(char **s, int fd, size_t len)
 	{
 		*s = ft_strjoin(*s, new, len);
 		new = ft_calloc(sizeof(char), BUFFER_SIZE + 1);
-		rd = read(fd, new, BUFFER_SIZE);
-		while (*s && *s[len++])
+		if (new)
+			rd = read(fd, new, BUFFER_SIZE);
+		while (*s && (*s)[len++])
 			;
 	}
 	*s = ft_strjoin(*s, new, len);
-	return (rd ? (int)len : rd);
+	return (rd);
 }
+char	*upstr(char *s)
+{
+	char	*str;
 
+	str = ft_substr(s, ft_strchr(s, '\n') + 1 - s, BUFFER_SIZE);
+	return (free(s), str);
+}
 char	*get_next_line(int fd)
 {
 	static char	*stored;
@@ -38,13 +45,13 @@ char	*get_next_line(int fd)
 	char		*line;
 
 	len = 0;
-	if(fd < 0)
+	if (fd < 0)
 		return (NULL);
 	while (stored && stored[len++])
 		;
 	if (rread(&stored, fd, len) < 0)
 		return (NULL);
 	line = ft_substr(stored, 0, ft_strchr(stored, '\n') - stored);
-	stored = ft_substr(stored, ft_strchr(stored, '\n') + 1 - stored, BUFFER_SIZE);
+	stored = upstr(stored);
 	return (line);
 }
