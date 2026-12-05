@@ -6,7 +6,7 @@
 /*   By: amalaini <amalaini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:15:09 by amalaini          #+#    #+#             */
-/*   Updated: 2026/12/05 10:30:28 by amalaini         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:48:11 by amalaini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,12 +61,12 @@ char	*ft_strchr(const char *s, int c)
 	return (NULL);
 }
 
-char	*ft_substr(char const *s, unsigned int start, size_t len)
+char	*ft_substr(char *s, unsigned int start, size_t len)
 {
 	char	*str;
 	size_t	slen;
 	size_t	min;
-	int		i;
+	size_t	i;
 
 	if (!s)
 		return (free(s), "");
@@ -85,7 +85,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 		str[i] = s[i];
 	return (free(s), str);
 }
-char	*ft_strjoin(char const *s1, char const *s2, int len)
+char	*ft_strjoin(char *s1, char *s2, size_t len)
 {
 	char	*res;
 	size_t	i;

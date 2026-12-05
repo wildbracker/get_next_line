@@ -6,13 +6,13 @@
 /*   By: amalaini <amalaini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:14:40 by amalaini          #+#    #+#             */
-/*   Updated: 2026/12/05 11:30:12 by amalaini         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:44:37 by amalaini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-int	rread(char **s, int fd, int *len)
+int	rread(char **s, int fd, size_t *len)
 {
 	char	*new;
 	int		rd;
@@ -28,7 +28,7 @@ int	rread(char **s, int fd, int *len)
 	}
 	*s = ft_strjoin(*s, new, *len);
 	free(new);
-	return (rd ? len : rd);
+	return (rd ? *len : rd);
 }
 void	upstr(char **s)
 {
