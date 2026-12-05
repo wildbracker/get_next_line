@@ -6,7 +6,7 @@
 /*   By: amalaini <amalaini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:15:09 by amalaini          #+#    #+#             */
-/*   Updated: 2026/12/03 09:06:19 by amalaini         ###   ########.fr       */
+/*   Updated: 2026/12/05 10:30:28 by amalaini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,12 +69,12 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	int		i;
 
 	if (!s)
-		return ("");
+		return (free(s), "");
 	slen = 0;
 	while (s[slen++])
 		;
 	if (start > slen)
-		return ("");
+		return (free(s), "");
 	if (len > slen - start)
 		min = slen - start;
 	else
@@ -83,5 +83,28 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	i = 0;
 	while (str && i < min)
 		str[i] = s[i];
-	return (str);
+	return (free(s), str);
+}
+char	*ft_strjoin(char const *s1, char const *s2, int len)
+{
+	char	*res;
+	size_t	i;
+	size_t	j;
+
+	res = NULL;
+	if (s1 && s2)
+		res = ft_calloc(sizeof(char), len + BUFFER_SIZE + 1);
+	else if (s1)
+		return (s1);
+	else if (s2)
+		return (s2);
+	i = 0;
+	while (res && s1[i])
+		res[i] = s1[i++];
+	j = 0;
+	while (res && s2[j])
+		res[i++] = s2[j++];
+	free(s1);
+	free(s2);
+	return (res);
 }

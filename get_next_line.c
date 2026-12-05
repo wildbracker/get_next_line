@@ -6,19 +6,50 @@
 /*   By: amalaini <amalaini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:14:40 by amalaini          #+#    #+#             */
-/*   Updated: 2026/12/03 10:11:18 by amalaini         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:30:12 by amalaini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
+int	rread(char **s, int fd, int *len)
+{
+	char	*new;
+	int		rd;
+
+	rd = 1;
+	while (rd && !(ft_strchr(new, '\n')))
+	{
+		*s = ft_strjoin(*s, new, *len);
+		new = ft_calloc(sizeof(char), BUFFER_SIZE);
+		rd = read(fd, new, BUFFER_SIZE);
+		while (s[*len++])
+			;
+	}
+	*s = ft_strjoin(*s, new, *len);
+	free(new);
+	return (rd ? len : rd);
+}
+void	upstr(char **s)
+{
+	*s = ft_substr(*s, ft_strchr(*s, '\n') + 1 - *s, BUFFER_SIZE);
+}
+char	*retline(char *s)
+{
+	return (ft_substr(s, 0, ft_strchr(s, '\n') - s));
+}
 char	*get_next_line(int fd)
 {
-	static char *stored;
-    size_t  len;
-    
-    len = 0;
-    
-    while(stored && stored[len++]);
-    
+	static char	*stored;
+	size_t		len;
+	char		*line;
+
+	len = 0;
+	while (stored && stored[len++])
+		;
+	if (!rread(&stored, fd, &len))
+		return NULL;
+	line = retline(stored);
+	upstr(&stored);
+	return(line);
 }
