@@ -6,23 +6,11 @@
 /*   By: amalaini <amalaini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:15:09 by amalaini          #+#    #+#             */
-/*   Updated: 2026/12/05 16:00:48 by amalaini         ###   ########.fr       */
+/*   Updated: 2026/12/05 20:36:31 by amalaini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-
-void	*ft_bzero(void *s, size_t n)
-{
-	size_t			i;
-	unsigned char	*str;
-
-	str = (unsigned char *)s;
-	i = 0;
-	while (i < n)
-		str[i++] = 0;
-	return (s);
-}
 
 void	*ft_calloc(size_t nmemb, size_t size)
 {
@@ -38,8 +26,8 @@ void	*ft_calloc(size_t nmemb, size_t size)
 	else
 		return (malloc(1));
 	p = malloc(c);
-	if (p)
-		ft_bzero(p, c);
+	while(p && c--)
+		((char *)p)[c] = 0;
 	return (p);
 }
 
