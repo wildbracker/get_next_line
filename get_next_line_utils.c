@@ -6,7 +6,7 @@
 /*   By: amalaini <amalaini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:15:09 by amalaini          #+#    #+#             */
-/*   Updated: 2026/12/05 22:19:39 by amalaini         ###   ########.fr       */
+/*   Updated: 2026/12/05 22:59:22 by amalaini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,5 +95,5 @@ char	*ft_strjoin(char *s1, char *s2, size_t len)
 	while (res && s2[j])
 		res[i++] = s2[j++];
 	free(s2);
-	return (res);
+	return (free(s1), res);
 }
